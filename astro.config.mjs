@@ -14,6 +14,7 @@ export default defineConfig({
   },
   // Same reason for scripts: Vite inlines anything under this size, so nothing is.
   vite: { build: { assetsInlineLimit: 0 } },
-  // /content/v1 is not published until the CMS reproduces content/v1 byte for byte: published files can never change.
-  integrations: [content({ publish: false })],
+  // /content/v1 is published: its files can never change once listed. The CMS reproduced content/v1 byte for byte
+  // before this was switched on (docs/content-platform-design.md, section 11).
+  integrations: [content({ publish: true })],
 });

@@ -2,7 +2,7 @@
 
 The marketing site for Reloom, served at [reloomapp.com](https://reloomapp.com). The app itself lives at `my.reloomapp.com`.
 
-A static site built with [Astro](https://astro.build) from the content in `content/`. That content will be published by the CMS ([`docs/content-platform-design.md`](docs/content-platform-design.md)); until then it is kept in git. Its legal history starts at `beta-2`, the release in force on staging, followed by `beta-3` (`privacy-v4`). It has no plans yet.
+A static site built with [Astro](https://astro.build) from the content in `content/`. That content is published by the CMS, Orchard Core in the `Reloom.Cms` repository, which commits it here ([`docs/content-platform-design.md`](docs/content-platform-design.md)). Its legal history starts at `beta-2`, the release in force on staging, followed by `beta-3` (`privacy-v4`). It has no plans yet.
 
 | Path | What it is |
 | --- | --- |
@@ -38,7 +38,7 @@ Cloudflare Workers Builds builds and deploys every push to `main`. `wrangler.jso
 - Deploy command: `npx wrangler deploy`
 - Build variable `CONTENT_PREVIOUS_INDEX=https://reloomapp.com/content/v1/index.json`: the build fails if a file already published has changed or gone. Without it the build only warns. For the very first publish, when the index doesn't exist yet, also set `CONTENT_FIRST_PUBLISH=true`, then remove it.
 
-`/content/v1` isn't published yet: `astro.config.mjs` has `content({ publish: false })`, so the build checks `content/v1` against the contract but leaves it out of `dist/`. Once published, files can never change, so it's switched on only when the CMS export reproduces `content/v1` byte for byte. The two build variables are already set and take effect then.
+`/content/v1` is published: `astro.config.mjs` has `content({ publish: true })`, so the build copies `content/v1` into `dist/` and checks it against the live index. Published files can never change, so it was switched on only once the CMS export reproduced `content/v1` byte for byte. With `publish: false` the build would check `content/v1` against the contract only and leave it out of `dist/`.
 
 ## Waitlist
 
