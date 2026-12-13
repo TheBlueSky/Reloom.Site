@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "type": "legal-release",
+  "bundleId": "beta-3",
+  "effectiveAt": "2026-12-13T07:41:43.664Z",
+  "publishedAt": "2026-12-13T07:41:43.664Z",
+  "locales": [
+    "en"
+  ],
+  "documents": {
+    "terms": "terms-v2",
+    "privacy": "privacy-v4",
+    "acceptable-use": "acceptable-use-v2",
+    "refunds": "refunds-v2"
+  },
+  "eligibilityVersion": "eligibility-v2",
+  "consentStatementVersion": "consent-v2",
+  "consentVersion": 3,
+  "shortNotice": false
+}

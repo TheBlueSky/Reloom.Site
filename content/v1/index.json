@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "publishId": "seed-2026-12-13T07-41-22-501Z",
-  "publishedAt": "2026-12-13T07:41:22.501Z",
+  "publishId": "example-privacy-v4",
+  "publishedAt": "2026-12-13T07:41:43.664Z",
   "current": {
     "site-settings": "site-v1"
   },
@@ -26,6 +26,12 @@
     },
     {
       "type": "legal-document",
+      "id": "privacy-v4.en",
+      "path": "legal/documents/privacy-v4.en.json",
+      "sha256": "47399a9e146765b86dce9cd6316542a9d029fc175cd456b7c33e4469b8c344fd"
+    },
+    {
+      "type": "legal-document",
       "id": "refunds-v2.en",
       "path": "legal/documents/refunds-v2.en.json",
       "sha256": "cafc0e5c211566f4950fe54555424e20eb0a4a615e31ea460170169f06f854b2"
@@ -47,6 +53,12 @@
       "id": "beta-2",
       "path": "legal/releases/beta-2.json",
       "sha256": "ddcfaf64620e12c9b38aeb6dcb7e45db87b8f25508861b23647a7d9d57eedb05"
+    },
+    {
+      "type": "legal-release",
+      "id": "beta-3",
+      "path": "legal/releases/beta-3.json",
+      "sha256": "fb0b162018b651d8198a96ce53f0ff4d98bfabb367ba14fe5b800b5b2e127903"
     },
     {
       "type": "site-settings",
