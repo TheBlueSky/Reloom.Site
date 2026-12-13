@@ -62,20 +62,23 @@ The app never needs the site to start up or to answer a request. It needs the si
 
 ### 4.1 Edit (CMS)
 
-- The editor works on drafts. Every field is checked when saved (section 7), so mistakes show up in the editing screen, not in a failed build.
-- Saving a draft triggers nothing.
+- The editor works on drafts, with Orchard's own editing screens. Saving a draft triggers nothing.
+- Orchard's **Publish** button marks an item as ready to go on the site. It doesn't put anything on the site by itself: only **Publish to site** does (section 4.2), and it takes the Orchard-published version of each item.
+- Orchard's field settings check simple things, such as required fields, when a draft is saved. The Reloom rules (section 7.3) run when the editor clicks **Publish to site**, and their errors show in the CMS, not in a failed build.
 
 ### 4.2 Publish to site (CMS)
 
 **Publish to site** is one explicit action that covers the whole site. It's guarded by the `PublishSite` permission, so five edits produce one build.
 
-1. **Check.** Every reference resolves (for example, a release points at document versions that exist), and the effective-date rules hold (section 8).
-2. **Lock.** Every versioned item in this publish is marked as locked. From then on the CMS refuses to edit, unpublish or delete it (section 7.3).
-3. **Export.** The CMS writes the snapshot: every file in the `/content/v1` contract (section 6), byte for byte, plus `index.json` with each file's SHA-256 hash. It also writes the content the site pages need (section 6.4). The snapshot replaces the **whole** `content/` folder, so a hand edit there never survives the next publish.
-4. **Commit.** All files go into **one** commit on `main` (or `staging`) through the GitHub API. The token can only write to `TheBlueSky/Reloom.Site`.
-5. **Report.** The action runs while the editor waits. If any step fails, the CMS shows an error, and nothing is locked or committed (the lock is saved only after the commit succeeds).
+1. **Check.** The Markdown uses only what section 6.5 allows, every reference resolves (for example, a release points at document versions that exist), and the effective-date rules hold (section 8).
+2. **Export.** The CMS writes the snapshot: every file in the `/content/v1` contract (section 6), byte for byte, plus `index.json` with each file's SHA-256 hash. It also writes the content the site pages need (section 6.4). The snapshot replaces the **whole** `content/` folder, so a hand edit there never survives the next publish.
+   - An item published before is written from the **bytes stored when it was locked**, never rendered again. A change to the exporter, or to the Markdown library it uses, can't change a published file.
+   - Only new items are rendered from their Markdown.
+3. **Commit.** All files go into **one** commit on `main` (or `staging`) through the GitHub API. The token can only write to `TheBlueSky/Reloom.Site`.
+4. **Lock.** Every new versioned item in this publish is recorded as locked, together with its path, hash and bytes. From then on the CMS refuses to edit, unpublish or delete it (section 7.3).
+5. **Report.** The action runs while the editor waits. If any step fails, the CMS shows an error, and nothing is locked or committed. The lock is saved only after the commit succeeds; if saving it fails, running **Publish to site** again produces the same files and saves it.
 
-Later approval works by narrowing who holds `PublishSite`. For example, an Editor role writes drafts and an Approver role publishes. Nothing else changes.
+Later approval works by narrowing who holds Orchard's **Publish** permission and `PublishSite`. For example, an Editor role writes drafts, and an Approver role publishes them in Orchard and then to the site. Nothing else changes.
 
 ### 4.3 Build and deploy (Cloudflare)
 
@@ -137,7 +140,7 @@ Publishing to staging is how the editor sees a new tier or policy inside the app
 
 ## 6. The `/content/v1` contract
 
-Every file is JSON with `"schemaVersion": 1` and a `type`. Every versioned item is immutable once published. Content that changes over time, such as site details, gets a new version on each publish, and the index points to the current one.
+Every file is JSON with `"schemaVersion": 1` and a `type`. Every versioned item is immutable once published. Content that changes over time, such as site details, gets a new version on each publish that changes it, and the index points to the current one.
 
 Text meant for people carries a `locale`, and each language is its own immutable file (section 6.6). Text with formatting uses the inline format in section 6.5.
 
@@ -152,7 +155,7 @@ Every item has exactly one path, derived from its type and ID, and IDs use the f
 ```json
 {
   "schemaVersion": 1,
-  "publishId": "2027-01-14T09:12:44.120Z-7f3c",
+  "publishId": "2027-01-14T09-12-44-120Z-7f3c",
   "publishedAt": "2027-01-14T09:12:44.120Z",
   "current": { "site-settings": "site-v12" },
   "items": [
@@ -245,7 +248,7 @@ A catalog's prices and offers are the same in every language, so a catalog is on
   "tiers": [ { "tierId": "free", "limits": { "debrief": 30, "empathy": 60, "text_to_speech": 60, "transcription": 3600000 } }, "…" ] }
 ```
 
-The app's current rules for these carry over unchanged: three ordered tiers, limits that strictly increase from tier to tier, and pinned commitments. The CMS checks the same rules when content is saved.
+The app's current rules for these carry over unchanged: three ordered tiers, limits that strictly increase from tier to tier, and pinned commitments. The CMS checks the same rules at **Publish to site**.
 
 The payment provider's **secrets** never go into the CMS. Only public price IDs do.
 
@@ -294,10 +297,12 @@ On the app, `/terms`, `/privacy`, `/acceptable-use` and `/refunds` redirect to t
 
 ### 7.1 Platform and hosting
 
-- Orchard Core 3.x, in a separate repository (`Reloom.Cms`), deployed as its own container on the app host, using SQLite.
+- Orchard Core 3.0 on .NET 10, in a separate repository (`Reloom.Cms`), deployed as its own container on the app host, using SQLite. The image is built from our own project, as Orchard's own `Dockerfile` does, because the stock image can't carry our module. Orchard supports only its latest version, so upgrades follow each release.
+- The two repositories share nothing but the contract: the CMS reaches the site only by committing `content/` through GitHub. Its tests read a local checkout of `Reloom.Site` for the schemas and the published files.
+- The setup recipe turns off Audit Trail trimming (it deletes events after 10 days by default) and records every Reloom content type.
 - `cms.reloomapp.com` sits behind Cloudflare Access, so it isn't reachable without signing in through Access. Only the editor and the developer have access.
 - Backups run through the existing `deploy/backup.sh` routine.
-- Git also holds every published version, so if the CMS database is lost, published content can be rebuilt from `content/`.
+- Git also holds every published version, so if the CMS database is lost, published content can be rebuilt from `content/`: the same recipe as the first import (section 11), which locks everything it imports with the bytes from git.
 
 ### 7.2 Content model
 
@@ -309,23 +314,34 @@ On the app, `/terms`, `/privacy`, `/acceptable-use` and `/refunds` redirect to t
 | Legal release | bundle ID, locales, a picker for each document kind (locked or same-publish versions only), eligibility, consent statement, Material change, effective date | Yes |
 | Plan catalog | version, effective date, 3 tiers (rank, kind, offers, and per locale: name, tagline, features) | Yes |
 | Allowance policy | version, catalog, effective date, limits per tier | Yes |
-| Site settings | operator, contact addresses, … | New version on each publish |
+| Site settings | operator, contact addresses, … | One item, always editable. A publish that changes it exports the next `site-vN`; one that doesn't keeps the current version |
 | Marketing pages and FAQ | sections that follow the redesign | No |
 
-**Editing policy text.** The body is Markdown, restricted to what section 6.5 allows: `##` headings for sections (optionally with an anchor, as in `## The waitlist {#waitlist}`), paragraphs, bullet lists, `**bold**`, `*italic*`, and links to `https:`, `mailto:` or site paths such as `/privacy#waitlist`. Anything else is rejected when saved. The export turns the Markdown into `sections`, `blocks` and spans. That's easier for the editor than nested form fields. The other text fields (statements, change notes) use the same restricted Markdown without headings or lists.
+The content types, their fields, the roles and the editor settings are defined in a recipe (JSON), not in C#.
 
-**Languages.** Orchard's localization features hold each locale's text. The `Reloom.Content` module allows only the locales enabled in its settings, which is `en` for now.
+**Editing policy text.** The body is a Markdown field, using Orchard's Markdown editor with its toolbar trimmed to what section 6.5 allows: `##` headings for sections (optionally with an anchor, as in `## The waitlist {#waitlist}`), paragraphs, bullet lists, `**bold**`, `*italic*`, and links to `https:`, `mailto:` or site paths such as `/privacy#waitlist`. Anything else is rejected by **Publish to site**. The export turns the Markdown into `sections`, `blocks` and spans. That's easier for the editor than nested form fields. The other text fields (statements, change notes) use the same restricted Markdown without headings or lists.
 
-**New version.** A "Create new version" action on any locked item copies it into a new draft with the next version ID. That's the only way to change published text.
+- **Section numbers come from the export.** The editor writes `## Who we are`, and the export writes `"1. Who we are"`, counting only titled sections. Text before the first heading becomes a section with an empty title and no number.
+- **Bare addresses stay text.** Orchard's Markdown setting is `nohtml+attributes`: anchors work, and an email address or domain in a sentence isn't turned into a link. A link is always written as one, such as `[Privacy Policy](/privacy)`.
+- **Line breaks inside a paragraph are spaces.** Each paragraph and list item becomes spans with no break in them.
+
+**Languages.** Only `en` is allowed for now, so items have no language of their own in Orchard and the export writes `"locale": "en"`. Orchard's localization part is added when a second language is, along with a migration of the existing items.
+
+**New version.** Orchard's **Clone** on any locked item copies it into a new item, saved as a draft with the next version ID. That's the only way to change published text. Each Reloom version is its own Orchard item, so Orchard's version history covers the edits to one version, and the version chain is in the version IDs.
 
 ### 7.3 Custom module (`Reloom.Content`)
 
-Orchard is extended in C#. One module holds all the Reloom-specific rules:
+Orchard is extended in C#. One module holds the Reloom-specific rules, each through one of Orchard's standard extension points. Everything else is Orchard's own features and the recipe.
 
-- **Locking.** A content handler refuses to edit, unpublish or delete any item recorded as locked.
-- **Checks.** Schema, reference and effective-date rules, the same rules the app applies, run when content is saved and again before export.
-- **Publish to site and Publish to staging.** The actions and the `PublishSite` permission, plus export, the single commit through the GitHub API, and the result shown to the editor.
-- **Import.** A one-off import of the existing Reloom app content (section 11), and recovery from `content/` in git.
+- **Locking.** Orchard has no lock of its own. The list of locked items is a separate Orchard document, holding each item's ID, path, hash and exported bytes. It isn't stored on the items, because Clone and import would copy it. Four hooks enforce it:
+  - an action filter refuses the content admin's actions on a locked item before they run, except viewing and cloning it, because Orchard's Edit creates a draft before it checks permission;
+  - an authorization handler refuses edit, publish, unpublish and delete for a locked item in the admin, which also hides those buttons;
+  - a content handler cancels publishing, unpublishing and removing it from any other path;
+  - a validation handler refuses imports and API writes that would change it.
+- **Version IDs.** A clone handler gives the copy the next version ID and clears anything that belongs to the original.
+- **Checks.** The Markdown restrictions (section 6.5), references and effective-date rules, the same rules the app applies, run when the editor clicks **Publish to site**, before anything is exported.
+- **Publish to site and Publish to staging.** An admin page and the `PublishSite` permission, plus the export, the single commit through the GitHub API, and the result shown to the editor. Orchard's deployment plans aren't used: they can't run a step after an export succeeds.
+- **Import.** No module code. The existing files are turned into an Orchard recipe by a script in `Reloom.Cms`, and the recipe is imported through Orchard's admin (section 11). The same recipe restores from `content/` in git, into an empty CMS: importing it over locked items is refused. The script turns spans back into Markdown, and a test checks that exporting the result gives the original bytes.
 
 ## 8. Effective-date rules
 
@@ -392,11 +408,11 @@ Signing content files (for example with Ed25519, checked by the app) would also 
 ## 11. Migration
 
 1. **Site on Astro.** Rebuild the site in Astro following the redesign, reading the `content/` layout. Seed `content/` with a one-off script that exports the Reloom app's current `src/content` texts and the live legal and plan configuration into the contract format. Deploy commands as in section 4.3.
-2. **CMS.** Set up Orchard with the content model and the `Reloom.Content` module. Import the seed snapshot, mark every version already published as locked, and check that a fresh export produces **byte-identical** files. Until then the site is live but doesn't publish `/content/v1` (`content({ publish: false })` in `astro.config.mjs`), so nothing is locked in a shape the CMS can't reproduce. Publishing is switched on after this check.
+2. **CMS.** Set up Orchard with the content model and the `Reloom.Content` module. Import the seed snapshot as a recipe, lock every version already published with its current bytes, and check that exporting the imported Markdown produces **byte-identical** files. Until then the site is live but doesn't publish `/content/v1` (`content({ publish: false })` in `astro.config.mjs`), so nothing is locked in a shape the CMS can't reproduce. Publishing is switched on after this check, with a `content/v1` exported by the CMS, so the live `index.json` carries a CMS publish ID instead of the seed's.
 3. **App sync in shadow mode.** Ship `content-sync` and `/admin/content`, keeping the old code path. The sync stores content and compares it with the code catalog and the database, reporting differences only. Existing consent records keep their version IDs, and the first sync records the hash for each version.
 4. **Cutover.** Switch the app to read from the synced tables, remove `src/content`, the imports and the legal pages, add the redirects, and update `AGENTS.md`.
 5. **Scheduler and staging.** Add the Cron Worker, the staging branch, site and app.
-6. **Handover.** Write a short guide for the editor (how to edit, publish and create a new version), and give them the `PublishSite` permission.
+6. **Handover.** Write a short guide for the editor (how to edit, publish, and clone a version to make the next one), and give them the `PublishSite` permission.
 
 ## 12. Out of scope: enforcement configuration
 
@@ -412,6 +428,11 @@ The per-plan abuse thresholds (`enforcement:import`) are configuration too. But 
 | Notice for material releases | 14 days, soft: the editor can confirm a shorter period, and the release records it | 8 |
 | Languages | A `locale` on everything from the start; only `en` allowed for now | 6.6 |
 | Hand edits to `content/` | Each publish overwrites the whole folder; no branch rules | 4.2, 10 |
+| CMS code | Orchard's own features and a recipe wherever they fit; module code only where the contract needs it, through standard extension points | 7.3 |
+| Ready to publish | Orchard's **Publish** marks an item ready; **Publish to site** exports the Orchard-published versions | 4.1 |
+| Published bytes | Stored when an item is locked and re-exported as they are, never rendered again | 4.2 |
+| Section numbers | Added by the export, not typed by the editor | 7.2 |
+| Site settings versions | A new version only when a publish changes them | 6, 7.2 |
 
 Follow-ups, also decided:
 
