@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Confirm your email address</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 0; width: 100% !important; background: #f7f3ee; -webkit-text-size-adjust: 100%; }
+  table { border-collapse: collapse; }
+  img { border: 0; display: block; }
+  a { color: #352b3e; }
+  @media (max-width: 620px) {
+    .pad { padding-left: 24px !important; padding-right: 24px !important; }
+    .h1 { font-size: 32px !important; }
+    .btn a { display: block !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    body, .bg { background: #2a2232 !important; }
+    .card { background: #352b3e !important; border-color: #493e52 !important; }
+    .ink, .ink a { color: #f7f3ee !important; }
+    .muted, .muted a { color: #b3a9ba !important; }
+    .accent { color: #e6b49e !important; }
+    .note { background: #433446 !important; }
+    .btn { background: #ded5e8 !important; }
+    .btn a { color: #1f1826 !important; }
+    .rule { border-color: #493e52 !important; }
+  }
+</style>
+</head>
+<body class="bg" style="margin:0; padding:0; background:#f7f3ee;">
+<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f7f3ee;">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+
+        <!-- Logo -->
+        <tr>
+          <td class="pad" style="padding:0 8px 28px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="padding-right:12px;"><img src="https://reloomapp.com/apple-touch-icon.png" width="36" height="36" alt="" style="border-radius:8px;"></td>
+                <td class="ink" style="font-family:'Noto Serif Display', Georgia, 'Times New Roman', serif; font-size:28px; line-height:1; color:#352b3e;">Reloom</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Card -->
+        <tr>
+          <td class="card" style="background:#fcfaf7; border:1px solid #e4dde0; border-radius:12px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td class="pad" style="padding:44px 48px 8px;">
+                  <p class="accent" style="margin:0 0 16px; font-family:'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:#985842;">Private beta</p>
+                  <h1 class="h1 ink" style="margin:0 0 20px; font-family:'Noto Serif Display', Georgia, 'Times New Roman', serif; font-size:38px; font-weight:400; line-height:1.15; color:#352b3e;">Confirm your email address.</h1>
+                  <p class="ink" style="margin:0 0 32px; font-family:'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; line-height:1.6; color:#352b3e;">Thanks for joining the Reloom waitlist. Please confirm this address, so we can invite you to the private beta when there’s a place for you.</p>
+                </td>
+              </tr>
+              <tr>
+                <td class="pad" style="padding:0 48px 32px;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td class="btn" align="center" style="background:#352b3e; border-radius:8px;">
+                        <a href="{{ doubleoptin }}" target="_blank" style="display:inline-block; padding:17px 36px; font-family:'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:600; line-height:1.2; color:#f7f3ee; text-decoration:none; border-radius:8px;">Confirm my address</a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="pad" style="padding:0 48px 40px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td class="note ink" style="background:#efe9f5; border-radius:8px; padding:18px 20px; font-family:'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; line-height:1.6; color:#352b3e;">
+                        <strong style="font-weight:600;">One thing to check.</strong> You’ll sign in to Reloom with a Google or Microsoft account, and we let you in by its email address. If this isn’t that address, please sign up again with the right one.
+                      </td>
+                    </tr>
+                  </table>
+                  <p class="muted" style="margin:24px 0 0; font-family:'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; line-height:1.6; color:#72667b;">Didn’t sign up? You can ignore this email. You won’t be added to the list unless you confirm.</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td class="pad muted" style="padding:28px 8px 0; font-family:'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; line-height:1.6; color:#72667b;">
+            Reloom, for the moment that stays with you.<br>
+            <a href="https://reloomapp.com" target="_blank" style="color:#72667b; text-decoration:underline;">reloomapp.com</a>
+            &nbsp;·&nbsp;
+            <a href="https://reloomapp.com/privacy#waitlist" target="_blank" style="color:#72667b; text-decoration:underline;">Privacy notice</a>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
