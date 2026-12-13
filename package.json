@@ -1,0 +1,17 @@
+{
+  "name": "reloom-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "content:check": "node scripts/content/check.mjs",
+    "content:seed": "node scripts/content/seed.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

@@ -32,3 +32,7 @@ The waitlist is a Brevo list with double opt-in. The form's `action` in `public/
 ## Legal details
 
 The operator (Nieuwe Bladzijde) and contacts (support@ and privacy@reloomapp.com) match the app's legal texts (TheBlueSky/Afterglow#69). Change them together, and update the date in `public/privacy.html` when its text changes.
+
+## Content contract
+
+The site is moving to CMS-managed content ([`docs/content-platform-design.md`](docs/content-platform-design.md)). The `/content/v1` contract that the site and the app share is in [`contract/`](contract/README.md), checked by `scripts/content/`. `npm test` runs its tests (Node 24).

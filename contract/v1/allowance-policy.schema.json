@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reloomapp.com/content/v1/schema/allowance-policy.schema.json",
+  "title": "Allowance policy: monthly limits per tier from effectiveAt",
+  "description": "Same shape as the app's PolicyRelease. Tiers follow the catalog's order, and every limit is strictly higher than the tier below (checked by scripts/content/check.mjs).",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "type": { "const": "allowance-policy" },
+    "version": { "$ref": "common.schema.json#/$defs/identifier" },
+    "catalogVersion": { "$ref": "common.schema.json#/$defs/identifier" },
+    "effectiveAt": { "$ref": "common.schema.json#/$defs/instant" },
+    "publishedAt": { "$ref": "common.schema.json#/$defs/instant" },
+    "tiers": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "tierId": { "$ref": "common.schema.json#/$defs/identifier" },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "debrief": { "$ref": "#/$defs/limit" },
+              "empathy": { "$ref": "#/$defs/limit" },
+              "text_to_speech": { "$ref": "#/$defs/limit" },
+              "transcription": { "$ref": "#/$defs/limit", "description": "Milliseconds." }
+            },
+            "required": ["debrief", "empathy", "text_to_speech", "transcription"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["tierId", "limits"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion", "type", "version", "catalogVersion", "effectiveAt", "publishedAt", "tiers"],
+  "additionalProperties": false,
+  "$defs": {
+    "limit": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+  }
+}

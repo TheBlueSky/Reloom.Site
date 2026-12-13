@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reloomapp.com/content/v1/schema/legal-release.schema.json",
+  "title": "Legal release: the set of documents and statements in force from effectiveAt",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "type": { "const": "legal-release" },
+    "bundleId": { "$ref": "common.schema.json#/$defs/identifier" },
+    "effectiveAt": { "$ref": "common.schema.json#/$defs/instant" },
+    "publishedAt": { "$ref": "common.schema.json#/$defs/instant" },
+    "locales": { "$ref": "common.schema.json#/$defs/locales" },
+    "documents": {
+      "type": "object",
+      "properties": {
+        "terms": { "type": "string", "pattern": "^terms-v[1-9][0-9]*$" },
+        "privacy": { "type": "string", "pattern": "^privacy-v[1-9][0-9]*$" },
+        "acceptable-use": { "type": "string", "pattern": "^acceptable-use-v[1-9][0-9]*$" },
+        "refunds": { "type": "string", "pattern": "^refunds-v[1-9][0-9]*$" }
+      },
+      "required": ["terms", "privacy", "acceptable-use", "refunds"],
+      "additionalProperties": false
+    },
+    "eligibilityVersion": { "$ref": "common.schema.json#/$defs/eligibilityVersion" },
+    "consentStatementVersion": { "$ref": "common.schema.json#/$defs/consentStatementVersion" },
+    "consentVersion": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "shortNotice": { "type": "boolean" }
+  },
+  "required": ["schemaVersion", "type", "bundleId", "effectiveAt", "publishedAt", "locales", "documents",
+    "eligibilityVersion", "consentStatementVersion", "consentVersion", "shortNotice"],
+  "additionalProperties": false
+}

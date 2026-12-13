@@ -1,0 +1,2 @@
+# Content files are hashed byte for byte (docs/content-platform-design.md). Never convert their line endings.
+content/** -text

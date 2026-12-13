@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reloomapp.com/content/v1/schema/consent-statement.schema.json",
+  "title": "Consent statement: the wording of the consent checkbox (one version, one locale)",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "type": { "const": "consent-statement" },
+    "version": { "$ref": "common.schema.json#/$defs/consentStatementVersion" },
+    "locale": { "$ref": "common.schema.json#/$defs/locale" },
+    "content": { "$ref": "common.schema.json#/$defs/inline" }
+  },
+  "required": ["schemaVersion", "type", "version", "locale", "content"],
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reloomapp.com/content/v1/schema/index.schema.json",
+  "title": "Content index",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "publishId": { "$ref": "common.schema.json#/$defs/identifier" },
+    "publishedAt": { "$ref": "common.schema.json#/$defs/instant" },
+    "current": {
+      "type": "object",
+      "properties": {
+        "site-settings": { "$ref": "common.schema.json#/$defs/siteSettingsVersion" }
+      },
+      "required": ["site-settings"],
+      "additionalProperties": false
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": ["legal-document", "eligibility-statement", "consent-statement", "legal-release",
+              "plan-catalog", "allowance-policy", "site-settings"]
+          },
+          "id": { "$ref": "common.schema.json#/$defs/identifier" },
+          "path": {
+            "description": "Relative to /content/v1/. No leading slash, no '..'.",
+            "type": "string",
+            "pattern": "^(?!.*\\.\\.)[a-z0-9-]+(/[A-Za-z0-9._-]+)*\\.json$"
+          },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" }
+        },
+        "required": ["type", "id", "path", "sha256"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["schemaVersion", "publishId", "publishedAt", "current", "items"],
+  "additionalProperties": false
+}

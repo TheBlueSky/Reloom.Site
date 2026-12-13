@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reloomapp.com/content/v1/schema/common.schema.json",
+  "title": "Shared definitions for the /content/v1 contract",
+  "$defs": {
+    "identifier": {
+      "description": "Same rule as the app's isPolicyIdentifier.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "instant": {
+      "description": "Canonical UTC instant with milliseconds. The 00:00 UTC rule for new releases is checked by the CMS, not here, because earlier releases don't follow it.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "locale": {
+      "description": "Languages enabled for publishing. Adding one is a deliberate change to this list.",
+      "enum": ["en"]
+    },
+    "locales": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/locale" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "documentKind": { "enum": ["terms", "privacy", "acceptable-use", "refunds"] },
+    "documentVersion": {
+      "type": "string",
+      "pattern": "^(terms|privacy|acceptable-use|refunds)-v[1-9][0-9]*$"
+    },
+    "eligibilityVersion": { "type": "string", "pattern": "^eligibility-v[1-9][0-9]*$" },
+    "consentStatementVersion": { "type": "string", "pattern": "^consent-v[1-9][0-9]*$" },
+    "siteSettingsVersion": { "type": "string", "pattern": "^site-v[1-9][0-9]*$" },
+    "nonEmptyText": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "span": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "marks": {
+          "type": "array",
+          "items": { "enum": ["strong", "em"] },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "href": { "type": "string", "pattern": "^(https://[^\\s]+|mailto:[^\\s@]+@[^\\s@]+)$" }
+      },
+      "required": ["text"],
+      "additionalProperties": false
+    },
+    "inline": {
+      "description": "Formatted text: a list of spans (section 6.5 of the design).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/span" },
+      "minItems": 1
+    }
+  }
+}

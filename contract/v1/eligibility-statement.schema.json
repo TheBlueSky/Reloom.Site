@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reloomapp.com/content/v1/schema/eligibility-statement.schema.json",
+  "title": "Eligibility statement (one version, one locale)",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "type": { "const": "eligibility-statement" },
+    "version": { "$ref": "common.schema.json#/$defs/eligibilityVersion" },
+    "locale": { "$ref": "common.schema.json#/$defs/locale" },
+    "content": { "$ref": "common.schema.json#/$defs/inline" }
+  },
+  "required": ["schemaVersion", "type", "version", "locale", "content"],
+  "additionalProperties": false
+}

@@ -1,0 +1,5 @@
+{ "schemaVersion": 1, "releases": [
+  { "version": 1, "bundleId": "beta-2", "effectiveAt": "2026-11-29T09:13:00.000Z",
+    "termsVersion": "terms-v2", "privacyVersion": "privacy-v3", "acceptableUseVersion": "acceptable-use-v2",
+    "refundVersion": "refunds-v2", "eligibilityVersion": "eligibility-v2", "consentVersion": 3 }
+] }
