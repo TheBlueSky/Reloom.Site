@@ -1,0 +1,16 @@
+---
+// /terms, /privacy, /acceptable-use and /refunds: the version in force, or the first one to come if none is yet.
+import LegalPage from "../components/LegalPage.astro";
+import { KINDS, versionHistory } from "../lib/content";
+
+export function getStaticPaths() {
+  return KINDS.flatMap((kind) => {
+    const history = versionHistory(kind);
+    const entry = history.find((e) => e.status === "current") ?? history.find((e) => e.status === "upcoming");
+    return entry ? [{ params: { kind }, props: { entry, history } }] : [];
+  });
+}
+
+const { entry, history } = Astro.props;
+---
+<LegalPage entry={entry} history={history} canonical />

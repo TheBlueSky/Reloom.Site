@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "type": "legal-document",
+  "kind": "acceptable-use",
+  "version": "acceptable-use-v2",
+  "locale": "en",
+  "title": "Acceptable Use Policy",
+  "sections": [
+    {
+      "title": "",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Use Reloom for your own personal reflection, within the Terms and the law."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "You must not:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Automate, script, or bulk-submit use of Reloom."
+              }
+            ],
+            [
+              {
+                "text": "Share, sell, or resell your account or access."
+              }
+            ],
+            [
+              {
+                "text": "Circumvent allowances, rate limits, restrictions, or security controls, including by using several accounts."
+              }
+            ],
+            [
+              {
+                "text": "Try to break, overload, or gain unauthorised access to Reloom or its providers."
+              }
+            ],
+            [
+              {
+                "text": "Use Reloom unlawfully, or to harass, threaten, or harm other people."
+              }
+            ],
+            [
+              {
+                "text": "Use Reloom to produce content that our AI providers' usage policies prohibit."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Allowances don't make prohibited use acceptable, and abuse controls apply regardless of remaining allowance. Account shows rate-limit pauses, restrictions, terminations, and review outcomes; details may be withheld for security or abuse prevention. The Terms explain how restrictions and reviews work."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "For support, write to support@reloomapp.com. Never include reflection content in a support or review request."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

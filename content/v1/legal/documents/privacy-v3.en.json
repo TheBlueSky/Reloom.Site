@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "type": "legal-document",
+  "kind": "privacy",
+  "version": "privacy-v3",
+  "locale": "en",
+  "title": "Privacy Policy",
+  "changeNote": [
+    {
+      "text": "When you delete your account, we now keep your feedback and usage events with a random identifier instead of your account ID, and keep the date your account was created, so our statistics still count people who stop using Reloom. None of this is linked to you."
+    }
+  ],
+  "sections": [
+    {
+      "title": "1. Who we are",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Reloom is operated by Nieuwe Bladzijde, which is the controller of the personal data described here. For anything about your personal data, write to privacy@reloomapp.com. For other questions, write to support@reloomapp.com."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "This policy covers the Reloom app at my.reloomapp.com, including its account and legal pages. The waiting list on reloomapp.com has its own privacy notice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. The short version",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Your reflections stay in your browser. We don't keep a copy on our servers."
+              }
+            ],
+            [
+              {
+                "text": "When you ask for a transcription, debrief, conversation reply, or spoken reply, we send what's needed to our AI provider, return the result, and keep nothing of it."
+              }
+            ],
+            [
+              {
+                "text": "We don't use your reflections to train AI models, don't sell your data, don't show ads, and use no third-party analytics or tracking."
+              }
+            ],
+            [
+              {
+                "text": "You decide: export or clear your history, turn off usage events, or delete your account at any time."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. What we handle, why, and for how long",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Account and sign-in. When you sign in with Google or Microsoft, we receive and store your name, email address, and profile picture as your provider shares them, your provider account identifier, and the sign-in tokens needed to keep you signed in. We add an internal account ID and the time your account was created. We use this to run your account (legal basis: contract) and keep it until you delete your account."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Beta admission. To admit you to the private beta, we add your email address to our list of invited people, with the date. We use it to let you sign in during the beta and, in aggregate, to count how many invited people created an account; for that, we also note whether an account was ever created with it (legal basis: legitimate interest in running an invite-only beta). We delete it when the beta ends, or earlier if you ask us."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Acceptance and consent records. When you accept a policy release, we record the document versions, your confirmations, and the time. We keep this to show what you agreed to and that you gave consent (legal bases: contract and legal obligation) until you delete your account."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Content you ask us to process. When you ask for a transcription, debrief, conversation reply, or spoken reply, our servers receive the audio or text needed for it and pass it to our AI provider: a recording for transcription; your reflection for a debrief; your reflection, debrief, and conversation so far for a reply; and the text of each reply so it can be read aloud. Our servers keep it only while the request runs: a recording is briefly written to a private temporary file to measure its length and deleted straight away. None of it is logged or backed up (legal basis: contract)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Sensitive information. What you write or record may reveal information about your health, relationships, beliefs, or other sensitive matters. Reloom doesn't ask for this, but you may choose to include it. We process it only with your explicit consent, which you give when you accept the policies, and only to produce the results you ask for (legal basis: explicit consent, Article 9(2)(a) GDPR)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Usage, allowance, and security records. For each processing request we record your internal account ID, a keyed fingerprint of your sign-in identity, the feature, whether it succeeded, and the time. We also keep allowance counters and any rate-limit pauses, restrictions, and reviews. None of these records contain reflection content. We use them to apply allowances, prevent abuse, keep Reloom secure and reliable, and understand in aggregate how Reloom is used (legal bases: contract for allowances; legitimate interest for the rest). Allowance records are deleted or detached from your account when you delete it. Ended restrictions and their reviews become due for deletion 90 days after they end and are removed by routine cleanup. The per-request records and a minimal deleted-account record (the keyed fingerprint, provider, and deletion time) are kept after you delete your account, for as long as we need them to prevent abuse, such as someone deleting and recreating accounts to reset allowances. With the per-request records we also keep the time your account was created, so that our statistics about how Reloom is used still count people who stopped using it."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Technical data. Our servers record request routes, status codes, durations, the feature and AI model used, and whether a request succeeded. These logs and monitoring data contain no reflection content, account IDs, or IP addresses. We use them to keep Reloom running and secure (legal basis: legitimate interest). Server logs are overwritten as they reach a fixed size; our monitoring provider keeps monitoring data for a limited period, currently no longer than 13 months. Cloudflare and our servers process your IP address to deliver requests and protect Reloom. Reloom does not store it with your account or in its logs."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Feedback you choose to give. Reloom may ask for feedback, such as a rating after a debrief, a short survey, or why you are leaving. Answering is always optional. Feedback uses fixed choices only, never free text or reflection content, and is stored with your internal account ID. We use it to improve Reloom (legal basis: legitimate interest). When you delete your account, we keep your feedback but replace your internal account ID with a random identifier that isn't linked to you, so it still counts in aggregate. A reason given when you delete your account is kept with no identifier at all. We keep feedback for at most 24 months."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Usage events. To learn where Reloom works and where people get stuck, the app can send us usage events from a fixed list, for example that a recording was started or abandoned, that microphone access failed, that a reflection was saved, or that history was opened. An event contains its name, the time, and your internal account ID, never reflection content. Usage events are on by default, and you can turn them off at any time in Settings (legal basis: legitimate interest; turning them off is how you object). Reloom doesn't collect usage events until that switch is available. We keep them for at most 12 months. When you delete your account, they stay for the rest of that time, with your internal account ID replaced by a random identifier that isn't linked to you."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Emails to us. If you write to us, we use your message and email address to answer you (legal basis: legitimate interest, or contract when it concerns your account). We keep the conversation as long as needed to handle it, and at most 12 months after it ends."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Backups. Our database is backed up daily and before updates or maintenance. Daily backups are kept for 14 days; backups made before an update or maintenance are kept until newer ones replace them. Data you delete disappears from backups as they are replaced. Backups never contain reflection content."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. Your browser",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Reloom stores your reflection history, areas, and tags in your browser, separated per account, together with app settings such as the theme and spoken-reply preferences, and whether you've seen the introduction. If you delete your account and clearing the browser fails, Reloom also stores a reminder holding only the deleted account ID, so it can retry."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Reloom uses cookies only to sign you in and keep you signed in: a session cookie and short-lived security cookies during sign-in. These are strictly necessary, so Reloom shows no cookie banner. It uses no advertising, analytics, or tracking cookies."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5. Who receives your data",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "OpenAI (processor; OpenAI Ireland Ltd, with processing in the United States): transcription, debriefs, conversation replies, and spoken replies. It receives the content of the request. Under its API terms, OpenAI doesn't use this data to train its models and keeps it for up to 30 days to detect abuse, unless the law requires longer."
+              }
+            ],
+            [
+              {
+                "text": "Google and Microsoft (independent controllers): sign-in. When you sign in, your provider learns that you signed in to Reloom. Their own privacy policies apply."
+              }
+            ],
+            [
+              {
+                "text": "Cloudflare (processor; United States, with a global network): delivers and protects Reloom's web traffic. Requests, including the content you send for processing, pass encrypted through Cloudflare's network, which decrypts them briefly to inspect and route them."
+              }
+            ],
+            [
+              {
+                "text": "Grafana Labs (processor; data stored in the EU): monitoring. It receives only the technical data described above."
+              }
+            ],
+            [
+              {
+                "text": "Our email provider: emails you send us."
+              }
+            ],
+            [
+              {
+                "text": "Authorities or others, only where the law requires it or to protect Reloom and its users from abuse."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Our servers and database are in the European Union."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6. Transfers outside the EU",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "OpenAI and Cloudflare may process data in the United States and other countries outside the European Economic Area. These transfers are protected by the European Commission's standard contractual clauses or by the EU-US Data Privacy Framework, as set out in each provider's data processing terms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "7. What we don't do",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "We don't store your reflection content on our servers."
+              }
+            ],
+            [
+              {
+                "text": "We don't use your reflection content to train AI models, for advertising, or to profile your emotions or personality."
+              }
+            ],
+            [
+              {
+                "text": "We don't sell or rent personal data."
+              }
+            ],
+            [
+              {
+                "text": "We don't make decisions about you based on your reflection content. Allowances and rate limits are automatic, fixed rules that only look at how many requests you make. They have no legal or similarly significant effect, and you can ask for a review of a restriction or write to us."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "8. Your choices and controls",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Export: Account can save your history to a file on your device. The file never passes through our servers. Keep it safe, because it contains your reflections."
+              }
+            ],
+            [
+              {
+                "text": "Import: you can load an exported file back into Reloom in a browser. It is read in your browser and never sent to us."
+              }
+            ],
+            [
+              {
+                "text": "Clear history: Account can permanently remove your history from the current browser. This doesn't delete your account, and can't recall content already sent to an AI provider."
+              }
+            ],
+            [
+              {
+                "text": "Usage events: turn them off in Settings at any time."
+              }
+            ],
+            [
+              {
+                "text": "Delete your account: Account deletes your account, sign-in details, tokens, acceptance records, allowance records, and any restrictions and reviews, then clears that account's history from the current browser. Other browsers and devices are not cleared. The records described in section 3 as kept after deletion stay, including feedback and usage events without your account ID, and if an account was permanently terminated, a keyed fingerprint of its sign-in identity is kept so the same identity can't simply return. A new account you create later can't access the deleted account's history."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "9. Your rights",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "You have the right to access your personal data, to have it corrected or erased, to restrict or object to its processing, and to receive it in a portable format. You can object at any time to processing based on our legitimate interests."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "You can withdraw your consent for sensitive information at any time, by writing to privacy@reloomapp.com or by deleting your account. Withdrawing doesn't affect processing that already happened, but Reloom can't process reflections for you without that consent."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "To use your rights, write to privacy@reloomapp.com from the email address of your sign-in account. We answer within one month. You also have the right to complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens), or to the authority in the EU country where you live."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "10. What you must provide",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Signing in with Google or Microsoft is needed to have an account. Accepting the policies and giving consent is needed for transcriptions, debriefs, conversations, and spoken replies. Feedback and usage events are optional."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "11. Security",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Traffic to Reloom is encrypted. Access to our servers, database, and backups is restricted to the people who run Reloom. No system is perfectly secure; if a breach affects your personal data, we will inform you and the authorities as the law requires."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "12. Age",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Reloom is only for people aged 18 or older. If we learn that an account belongs to someone younger, we delete it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "13. Changes to this policy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Each policy release has a version and an effective date, and upcoming releases are announced in Account. When a material change takes effect, you must accept it before Reloom processes anything more for you. We will update this policy before introducing Private Cloud Sync, payments, or settings stored on our servers."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

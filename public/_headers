@@ -4,5 +4,6 @@
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 
-/fonts/*
+# Astro's build output has content hashes in its file names.
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable

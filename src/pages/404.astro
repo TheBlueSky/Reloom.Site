@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { pages } from "../lib/site";
+
+const page = pages().notFound;
+---
+<Base title={`${page.title} · Reloom`} noindex>
+  <section class="simple">
+    <div class="wrap">
+      <p class="kicker">{page.kicker}</p>
+      <h1>{page.heading}</h1>
+      {page.body.map((paragraph) => <p class="lead">{paragraph}</p>)}
+      <a class="underline strong" href="/">{page.back}</a>
+    </div>
+  </section>
+</Base>

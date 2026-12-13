@@ -1,0 +1,25 @@
+---
+// The three line drawings under "Who it's for", traced from the design's vector paths.
+const { variant } = Astro.props as { variant: 0 | 1 | 2 };
+---
+<svg class="illustration" viewBox="0 0 360 245" aria-hidden="true" focusable="false">
+  {variant === 0 && (
+    <>
+      <ellipse class="blob" cx="138.5" cy="122" rx="92.5" ry="60" />
+      <path class="ink" stroke-width="2.4" d="M 0 165 C 60 127 125 200 201 150 C 288 92 245 6 173 46 C 97 92 172 218 266 193 C 305 183 334 161 360 170" />
+    </>
+  )}
+  {variant === 1 && (
+    <>
+      <ellipse class="blob" cx="170" cy="130" rx="105" ry="60" />
+      <path class="ink" stroke-width="2.4" d="M 0 110 C 100 41 199 223 360 140" />
+      <path class="peach" stroke-width="2.8" d="M 0 182 C 112 237 205 44 360 76" />
+    </>
+  )}
+  {variant === 2 && (
+    <>
+      <ellipse class="blob" cx="231" cy="117.5" rx="75" ry="74.5" />
+      <path class="peach" stroke-width="2.8" d="M 0 161 C 95 147 133 49 221 71 C 290 88 272 186 225 173 C 177 159 230 103 288 150 C 317 172 346 172 360 164" />
+    </>
+  )}
+</svg>

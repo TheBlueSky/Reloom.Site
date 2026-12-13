@@ -1,0 +1,19 @@
+---
+import { siteSettings } from "../lib/content";
+import { pages } from "../lib/site";
+import Logo from "./Logo.astro";
+
+const { contacts } = siteSettings();
+const { footer } = pages();
+const year = new Date().getUTCFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="/" aria-label="Reloom home"><Logo size="footer" /></a>
+    <span class="copyright">© {year} Reloom</span>
+    <nav>
+      <a href="/privacy">{footer.privacy}</a>
+      <a href={`mailto:${contacts.support}`}>{footer.contact}</a>
+    </nav>
+  </div>
+</footer>

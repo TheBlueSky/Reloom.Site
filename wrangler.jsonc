@@ -1,9 +1,10 @@
-// Cloudflare Workers static assets: serves public/ as-is, with no Worker script.
+// Cloudflare Workers static assets: serves the Astro build (dist/) as-is, with no Worker script.
+// Workers Builds: build command `npm run build`, deploy command `npx wrangler deploy`.
 {
   "name": "reloom-site",
   "compatibility_date": "2026-10-25",
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "not_found_handling": "404-page"
   }
 }

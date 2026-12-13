@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "title": "Reloom: for the moment that stays with you",
+    "description": "Talk or write about a conversation or experience that mattered to you. Reloom helps you untangle what happened, what mattered, and what you might want to do next."
+  },
+  "hero": {
+    "title": "For the moment\nthat stays\nwith you.",
+    "lead": "Talk or write about a conversation or experience that mattered to you. Reloom helps you untangle what happened, what mattered, and what you might want to do next.",
+    "action": "Join the waitlist",
+    "note": "Free during the private beta."
+  },
+  "moments": {
+    "title": "Some moments are worth returning to.",
+    "examples": "The moment the room went quiet.\nThe exercise that finally landed.\nThe thing you meant to say to one participant, privately.",
+    "body": [
+      "Right after the session, all of it is vivid. A few days later it has faded to “it went fine”, and the next session starts from scratch.",
+      "Reloom gives those experiences somewhere to land, so you can return to them and make sense of what mattered."
+    ]
+  },
+  "steps": {
+    "title": "In your own words.\nAt your own pace.",
+    "items": [
+      { "title": "Say what’s on your mind.", "body": "Record a voice note or write it down. Start wherever you like." },
+      { "title": "Make sense of what happened.", "body": "Reloom brings the threads of your experience together: what happened, what mattered, what worked, what was hard and what you might try next. You can trace each reflection back to your own words." },
+      { "title": "Support and space", "body": "Continue the conversation if you’d like some support. There’s space to explore what the debrief means to you, what matters now, or whatever else comes up. Advice only when you ask." },
+      { "title": "Find it again when you need it.", "body": "Your reflections stay in your history. Organise them with areas and tags, and return to them when you want to revisit an experience or prepare for a similar situation." }
+    ]
+  },
+  "statement": "A space to be heard and explore what matters,\nwith advice only when you ask.",
+  "privacy": {
+    "title": "Your reflections\nstay with you.",
+    "points": [
+      "Your history is saved in your browser, on your device. It isn’t stored on our servers.",
+      "Your words go to our AI providers only when you ask for a transcript, a debrief or a reply.",
+      "History stays in your browser. Clearing its data deletes your reflections."
+    ],
+    "link": "Privacy details"
+  },
+  "audience": {
+    "kicker": "Who it’s for",
+    "title": "For work and\nthe rest of life.",
+    "roles": ["Coaches", "Facilitators", "Trainers", "Team leads", "Mentors", "Teachers"],
+    "moments": [
+      { "title": "After a session", "body": "A workshop, a coaching session, a team meeting." },
+      { "title": "After a conversation\nat work", "body": "Something you want to understand a little better." },
+      { "title": "After a moment with\nsomeone close", "body": "A conversation with a friend, a partner or family." }
+    ]
+  },
+  "invitation": {
+    "title": "An invitation\nto try Reloom.",
+    "body": "We’re welcoming people into the private beta in small groups. Leave your email and we’ll be in touch when there’s a place for you.",
+    "label": "Email address",
+    "action": "Join the waitlist",
+    "note": "Free during the private beta. Please use the email address of the Google or Microsoft account you’ll sign in with.",
+    "confirmation": "We’ll email you to confirm your address and invite you to the beta.",
+    "privacyLink": "Privacy notice",
+    "messages": {
+      "invalid": "Please enter a valid email address.",
+      "sending": "Sending…",
+      "done": "Almost there. Check your inbox and confirm your address.",
+      "failed": "Something went wrong. Please try again in a moment."
+    }
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      { "question": "What does it cost?", "answer": "The private beta is free." },
+      { "question": "What do I need?", "answer": "A Google or Microsoft account to sign in, and a modern browser on your phone or computer. On your phone you can add Reloom to your home screen." },
+      { "question": "Can I use it on more than one device?", "answer": "You can sign in anywhere, but your history stays in the browser where you created it. It isn’t synced between devices." },
+      { "question": "Is Reloom therapy?", "answer": "No. Reloom is a reflection tool. It isn’t medical care, therapy or crisis support, and its responses can be wrong. If you’re struggling, please reach out to a professional or your local emergency services." }
+    ]
+  }
+}

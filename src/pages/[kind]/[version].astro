@@ -1,0 +1,15 @@
+---
+// /privacy/v3 and so on: every version a release has put, or will put, in force.
+import LegalPage from "../../components/LegalPage.astro";
+import { KINDS, versionHistory } from "../../lib/content";
+
+export function getStaticPaths() {
+  return KINDS.flatMap((kind) => {
+    const history = versionHistory(kind);
+    return history.map((entry) => ({ params: { kind, version: `v${entry.number}` }, props: { entry, history } }));
+  });
+}
+
+const { entry, history } = Astro.props;
+---
+<LegalPage entry={entry} history={history} canonical={false} />

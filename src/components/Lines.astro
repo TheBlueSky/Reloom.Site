@@ -1,0 +1,6 @@
+---
+// Text from content in which a line break ("\n") is meant as a line break on the page, as in headings.
+const { text } = Astro.props as { text: string };
+const lines = text.split("\n");
+---
+{lines.map((line, i) => (<>{line}{i < lines.length - 1 && <br />}</>))}

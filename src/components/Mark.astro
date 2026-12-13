@@ -1,0 +1,8 @@
+---
+// The Reloom "R", drawn in the current text colour so it follows light and dark mode.
+// The path lives once in /img/reloom-mark.svg (the app's assets/brand/reloom-mark.svg) and is referenced from there.
+const { class: className } = Astro.props as { class?: string };
+---
+<svg class:list={["mark", className]} viewBox="0 0 1000 592.7" fill="currentColor" aria-hidden="true" focusable="false">
+  <use href="/img/reloom-mark.svg#mark" />
+</svg>

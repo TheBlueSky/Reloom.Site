@@ -1,0 +1,16 @@
+---
+// Formatted text from the content contract (design, section 6.5): spans with optional bold, italic and a link.
+// Elements are built here from the spans; no markup from content is ever inserted.
+import type { Inline } from "../lib/content";
+
+const { content } = Astro.props as { content: Inline };
+---
+{content.map((span) => {
+  const strong = span.marks?.includes("strong");
+  const em = span.marks?.includes("em");
+  const inner = strong && em ? <strong><em>{span.text}</em></strong>
+    : strong ? <strong>{span.text}</strong>
+    : em ? <em>{span.text}</em>
+    : span.text;
+  return span.href ? <a href={span.href}>{inner}</a> : inner;
+})}

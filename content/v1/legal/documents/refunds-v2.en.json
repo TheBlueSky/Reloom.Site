@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "type": "legal-document",
+  "kind": "refunds",
+  "version": "refunds-v2",
+  "locale": "en",
+  "title": "Refund Policy",
+  "sections": [
+    {
+      "title": "",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Reloom is free during the private beta. We take no payments and hold no payment details, so there is nothing to refund."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "If paid plans are introduced, a refund policy will be published with updated Terms, which you must accept before any payment. Nothing in this policy affects rights you have under applicable law."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Questions? Write to support@reloomapp.com."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

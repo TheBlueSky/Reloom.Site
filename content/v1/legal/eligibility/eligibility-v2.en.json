@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "type": "eligibility-statement",
+  "version": "eligibility-v2",
+  "locale": "en",
+  "content": [
+    {
+      "text": "I am at least 18 years old and legally able to agree to the Terms of Service."
+    }
+  ]
+}

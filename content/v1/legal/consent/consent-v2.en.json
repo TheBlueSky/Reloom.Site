@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "type": "consent-statement",
+  "version": "consent-v2",
+  "locale": "en",
+  "content": [
+    {
+      "text": "I consent to Reloom sending what I write or record to its AI providers to produce my debriefs, conversations, and spoken replies, including any sensitive information I choose to include, such as about my health, relationships, or beliefs, as described in the "
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "https://reloomapp.com/privacy"
+    },
+    {
+      "text": "."
+    }
+  ]
+}

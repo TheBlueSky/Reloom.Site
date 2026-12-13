@@ -1,0 +1,9 @@
+---
+// The Reloom "R" with the wordmark.
+import Mark from "./Mark.astro";
+const { size = "header", wordmark = true } = Astro.props as { size?: "card" | "header" | "footer"; wordmark?: boolean };
+---
+<span class:list={["logo", `logo-${size}`]}>
+  <Mark />
+  {wordmark && <span class="wordmark">Reloom</span>}
+</span>

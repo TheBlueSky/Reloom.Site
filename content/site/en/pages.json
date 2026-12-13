@@ -1,0 +1,34 @@
+{
+  "confirmed": {
+    "title": "You’re on the list",
+    "kicker": "Private beta",
+    "heading": "You’re on the list.",
+    "body": [
+      "Thanks for confirming your address. We’re welcoming people in small groups, and we’ll email you when there’s a place for you.",
+      "When you get the invitation, sign in with the Google or Microsoft account that uses this email address."
+    ],
+    "back": "Back to the home page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "kicker": "404",
+    "heading": "This page has faded.",
+    "body": ["There’s nothing here."],
+    "back": "Back to the home page"
+  },
+  "legal": {
+    "effective": "In force since {date}",
+    "upcoming": "Takes effect on {date}",
+    "earlier": "In force from {from} to {until}",
+    "newVersion": "A new version takes effect on {date}.",
+    "viewNewVersion": "Read it",
+    "versions": "All versions",
+    "versionLabel": "Version {number}",
+    "current": "Current version",
+    "whatChanged": "What changed since version {number}"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "contact": "Contact"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "publishId": "seed-2026-12-13T07-41-22-501Z",
+  "publishedAt": "2026-12-13T07:41:22.501Z",
+  "current": {
+    "site-settings": "site-v1"
+  },
+  "items": [
+    {
+      "type": "consent-statement",
+      "id": "consent-v2.en",
+      "path": "legal/consent/consent-v2.en.json",
+      "sha256": "de1e863e0b08dc804b4752e39613ca418535e863f3d52650580141f21b27e0da"
+    },
+    {
+      "type": "legal-document",
+      "id": "acceptable-use-v2.en",
+      "path": "legal/documents/acceptable-use-v2.en.json",
+      "sha256": "f1ebaf2c13168e5417a454a2b3d2685b6aeb3444addc3c8b0d7ece8db1c31396"
+    },
+    {
+      "type": "legal-document",
+      "id": "privacy-v3.en",
+      "path": "legal/documents/privacy-v3.en.json",
+      "sha256": "8496afeb35125b5cd3e97fcd3b0b75a1dcdb55823d49b778714f0a5611afb985"
+    },
+    {
+      "type": "legal-document",
+      "id": "refunds-v2.en",
+      "path": "legal/documents/refunds-v2.en.json",
+      "sha256": "cafc0e5c211566f4950fe54555424e20eb0a4a615e31ea460170169f06f854b2"
+    },
+    {
+      "type": "legal-document",
+      "id": "terms-v2.en",
+      "path": "legal/documents/terms-v2.en.json",
+      "sha256": "37757798d491945302600acbec14af5425081eb9ad6d59403b98140deaa0f17c"
+    },
+    {
+      "type": "eligibility-statement",
+      "id": "eligibility-v2.en",
+      "path": "legal/eligibility/eligibility-v2.en.json",
+      "sha256": "23cfe4f5fb6d5069c2a10de41e837c97ac5075afc64f0aa42ec3cc70fc75ca7b"
+    },
+    {
+      "type": "legal-release",
+      "id": "beta-2",
+      "path": "legal/releases/beta-2.json",
+      "sha256": "ddcfaf64620e12c9b38aeb6dcb7e45db87b8f25508861b23647a7d9d57eedb05"
+    },
+    {
+      "type": "site-settings",
+      "id": "site-v1",
+      "path": "site/site-v1.json",
+      "sha256": "832ab599ada8e09d644694ba8606c617b281edd34a4ba604ef973445a192c849"
+    }
+  ]
+}

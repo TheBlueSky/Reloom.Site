@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "type": "site-settings",
+  "version": "site-v1",
+  "publishedAt": "2026-12-13T07:41:22.501Z",
+  "operator": {
+    "name": "Nieuwe Bladzijde"
+  },
+  "contacts": {
+    "support": "support@reloomapp.com",
+    "privacy": "privacy@reloomapp.com"
+  }
+}

@@ -1,0 +1,59 @@
+---
+// The private-beta waitlist: a Brevo form with double opt-in (README, "Waitlist"). Without JavaScript the form
+// posts to Brevo directly; with it, it submits in the background and reports the result inline.
+import { home } from "../lib/site";
+
+const { invitation } = home();
+const BREVO_FORM = "https://de9e6a35.sibforms.com/serve/MUIFALGjRjOmARv5DlB-5ukUeHvyl30tIeRa7BAWa268OMzWi99MLfeojLtlWvbolmIumTg5lwNDtQco50DiNGks4kY2u4NKC2YnThRgcTwAOG9pzxoOYeCDyDWTOPZzaFvZaTRjPR_rE79e0UVkPvJNCblBmHrYL5ulYiv5LDhDrYl8kcsVX1tm5aTzyRlZuxjqDSIVtBcUJuoBNA==";
+---
+<form class="signup" id="signup" method="post" action={BREVO_FORM} novalidate
+  data-invalid={invitation.messages.invalid} data-sending={invitation.messages.sending}
+  data-done={invitation.messages.done} data-failed={invitation.messages.failed}>
+  <label class="hp" for="email_address_check">Leave this field empty</label>
+  <input class="hp" id="email_address_check" name="email_address_check" type="text" tabindex="-1" autocomplete="off" />
+  <input type="hidden" name="locale" value="en" />
+  <label class="signup-label" for="EMAIL">{invitation.label}</label>
+  <input id="EMAIL" name="EMAIL" type="email" autocomplete="email" required />
+  <button class="button" type="submit">{invitation.action}</button>
+  <p class="signup-status" role="status" aria-live="polite"></p>
+  <p class="signup-note">{invitation.note}</p>
+  <p class="signup-fine">{invitation.confirmation}</p>
+  <a class="signup-fine underline" href="/privacy#waitlist">{invitation.privacyLink}</a>
+</form>
+
+<script>
+  const form = document.getElementById("signup") as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>(".signup-status")!;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const email = form.elements.namedItem("EMAIL") as HTMLInputElement;
+    const show = (message: string, state: string) => {
+      status.textContent = message;
+      status.dataset.state = state;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!email.value.trim() || !email.checkValidity()) {
+        show(form.dataset.invalid!, "error");
+        email.focus();
+        return;
+      }
+      button.disabled = true;
+      show(form.dataset.sending!, "pending");
+      try {
+        const url = new URL(form.action);
+        url.searchParams.set("isAjax", "1");
+        const response = await fetch(url, { method: "POST", body: new FormData(form) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === false) throw new Error("Signup failed");
+        form.reset();
+        show(form.dataset.done!, "ok");
+      } catch {
+        show(form.dataset.failed!, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

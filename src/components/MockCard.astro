@@ -1,0 +1,14 @@
+---
+// A drawing of an app screen, as in the design: not a screenshot, so it stays sharp and needs no updating
+// with every app release. Hidden from assistive technology; the step text next to it says the same.
+import Logo from "./Logo.astro";
+
+const { label } = Astro.props as { label: string };
+---
+<div class="mock" aria-hidden="true">
+  <div class="mock-bar">
+    <Logo size="card" />
+    <span class="mock-label">{label}</span>
+  </div>
+  <div class="mock-body"><slot /></div>
+</div>

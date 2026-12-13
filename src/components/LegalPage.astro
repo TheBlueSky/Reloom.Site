@@ -1,0 +1,74 @@
+---
+// One version of a legal document, with when it applies and links to its other versions.
+import Base from "../layouts/Base.astro";
+import { formatDate, legalDocument, type VersionEntry } from "../lib/content";
+import { fill, pages } from "../lib/site";
+import Inline from "./Inline.astro";
+
+const { entry, history, canonical } = Astro.props as { entry: VersionEntry; history: VersionEntry[]; canonical: boolean };
+const doc = legalDocument(entry.version);
+const words = pages().legal;
+const kindPath = `/${doc.kind}`;
+const versionPath = (e: VersionEntry) => `${kindPath}/v${e.number}`;
+
+const when = entry.status === "current" ? fill(words.effective, { date: formatDate(entry.from) })
+  : entry.status === "upcoming" ? fill(words.upcoming, { date: formatDate(entry.from) })
+  : fill(words.earlier, { from: formatDate(entry.from), until: formatDate(entry.until!) });
+// What changed since the version before it, when that one is on the site too.
+const before = history[history.findIndex((e) => e.version === entry.version) - 1];
+const changeNote = before && doc.changeNote?.length ? doc.changeNote : undefined;
+// On the current version's page, say when the next one takes effect.
+const next = entry.status === "current" ? history.find((e) => e.status === "upcoming") : undefined;
+---
+<Base title={`${doc.title} · Reloom`} noindex={!canonical}>
+  <article class="legal">
+    <div class="wrap">
+      <p class="kicker">{fill(words.versionLabel, { number: entry.number })}</p>
+      <h1>{doc.title}</h1>
+      <p class="legal-when">{when}</p>
+      {next && (
+        <p class="legal-notice">
+          {fill(words.newVersion, { date: formatDate(next.from) })} <a href={versionPath(next)}>{words.viewNewVersion}</a>
+        </p>
+      )}
+      {changeNote && (
+        <aside class="legal-changes" aria-labelledby="legal-changes-title">
+          <h2 id="legal-changes-title">{fill(words.whatChanged, { number: before!.number })}</h2>
+          <p><Inline content={changeNote} /></p>
+        </aside>
+      )}
+      {!canonical && entry.status === "current" && (
+        <p class="legal-notice"><a href={kindPath}>{words.current}</a></p>
+      )}
+
+      {doc.sections.map((section) => (
+        <section id={section.anchor}>
+          {section.title && <h2>{section.title}</h2>}
+          {section.blocks.map((block) => block.type === "paragraph"
+            ? <p><Inline content={block.content} /></p>
+            : <ul>{block.items.map((item) => <li><Inline content={item} /></li>)}</ul>)}
+        </section>
+      ))}
+
+      {history.length > 1 && (
+        <nav class="legal-versions" aria-label={words.versions}>
+          <h2>{words.versions}</h2>
+          <ul>
+            {[...history].reverse().map((e) => (
+              <li>
+                {e.version === entry.version
+                  ? <strong>{fill(words.versionLabel, { number: e.number })}</strong>
+                  : <a href={versionPath(e)}>{fill(words.versionLabel, { number: e.number })}</a>}
+                <span>
+                  {e.status === "current" ? fill(words.effective, { date: formatDate(e.from) })
+                    : e.status === "upcoming" ? fill(words.upcoming, { date: formatDate(e.from) })
+                    : fill(words.earlier, { from: formatDate(e.from), until: formatDate(e.until!) })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  </article>
+</Base>

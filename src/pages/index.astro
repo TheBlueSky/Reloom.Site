@@ -1,0 +1,178 @@
+---
+import Illustration from "../components/Illustration.astro";
+import Lines from "../components/Lines.astro";
+import MockCard from "../components/MockCard.astro";
+import Mark from "../components/Mark.astro";
+import WaitlistForm from "../components/WaitlistForm.astro";
+import Base from "../layouts/Base.astro";
+import { home } from "../lib/site";
+
+const page = home();
+const [capture, debrief, conversation, history] = page.steps.items;
+---
+<Base title={page.meta.title} description={page.meta.description}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1><Lines text={page.hero.title} /></h1>
+        <p class="lead">{page.hero.lead}</p>
+        <a class="button" href="#join">{page.hero.action}</a>
+        <p class="note">{page.hero.note}</p>
+      </div>
+      <Mark class="hero-mark" />
+    </div>
+  </section>
+
+  <section class="moments band">
+    <div class="wrap">
+      <h2>{page.moments.title}</h2>
+      <div class="two-columns">
+        <p class="moments-examples"><Lines text={page.moments.examples} /></p>
+        <div class="stack">{page.moments.body.map((paragraph) => <p class="lead">{paragraph}</p>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="wrap">
+      <h2 class="centered"><Lines text={page.steps.title} /></h2>
+
+      <article class="step">
+        <div class="step-copy">
+          <span class="step-number">01</span>
+          <h3>{capture.title}</h3>
+          <p class="lead">{capture.body}</p>
+        </div>
+        <MockCard label="New reflection">
+          <p class="mock-title">What’s on your mind?</p>
+          <p class="mock-muted">Say it as it comes.</p>
+          <span class="mock-record">
+            <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+              <rect class="mic" x="9" y="3" width="6" height="11" rx="3" />
+              <path class="mic" d="M6 11a6 6 0 0 0 12 0M12 17v4" />
+            </svg>
+            Record a voice note
+          </span>
+          <p class="mock-or">or write</p>
+          <p class="mock-input">The room went quiet after I asked about the missed deadline. I’m still thinking about how that landed.</p>
+          <p class="mock-action">Reflect</p>
+        </MockCard>
+      </article>
+
+      <article class="step step-reversed">
+        <div class="step-copy">
+          <span class="step-number">02</span>
+          <h3>{debrief.title}</h3>
+          <p class="lead">{debrief.body}</p>
+        </div>
+        <MockCard label="Your reflection">
+          <p class="mock-title">Team retrospective</p>
+          <p class="mock-tabs"><span class="active">Reflection</span><span>Conversation</span></p>
+          <p class="mock-heading">What happened</p>
+          <p>You asked about the missed deadline.<br />The room went quiet.</p>
+          <div class="mock-quote">
+            <span class="mock-caption">From your words</span>
+            <p>“The room went quiet after I asked about the missed deadline.”</p>
+          </div>
+          <ul class="mock-sections">
+            <li>What mattered</li>
+            <li>What worked</li>
+            <li>What was hard</li>
+            <li>What to try next time</li>
+          </ul>
+        </MockCard>
+      </article>
+
+      <article class="step">
+        <div class="step-copy">
+          <span class="step-number">03</span>
+          <h3>{conversation.title}</h3>
+          <p class="lead">{conversation.body}</p>
+        </div>
+        <MockCard label="Conversation">
+          <p class="mock-title">A little space to explore</p>
+          <p class="bubble bubble-user">I wish I knew how the question landed.</p>
+          <p class="bubble bubble-reply">Are you feeling unsettled because you wanted people to feel able to speak openly?</p>
+          <p class="bubble bubble-user bubble-plain">Yes. I wanted an honest conversation.</p>
+          <p class="mock-compose">What’s coming up for you?<span class="mock-send"></span></p>
+        </MockCard>
+      </article>
+
+      <article class="step step-reversed">
+        <div class="step-copy">
+          <span class="step-number">04</span>
+          <h3>{history.title}</h3>
+          <p class="lead">{history.body}</p>
+        </div>
+        <MockCard label="History">
+          <p class="mock-title">Your reflections</p>
+          <p class="mock-filters"><span>All areas</span><span class="active">All tags</span></p>
+          <ul class="mock-list">
+            <li><strong>Team retrospective</strong><span>Workshops · Today</span></li>
+            <li><strong>A conversation with a colleague</strong><span>Work · Yesterday</span></li>
+            <li><strong>One-to-one coaching</strong><span>Coaching · 28 November</span></li>
+          </ul>
+        </MockCard>
+      </article>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <p><Lines text={page.statement} /></p>
+    </div>
+  </section>
+
+  <section class="privacy-points">
+    <div class="wrap two-columns">
+      <h2><Lines text={page.privacy.title} /></h2>
+      <div class="stack">
+        {page.privacy.points.map((point) => <p class="lead">{point}</p>)}
+        <a class="underline strong" href="/privacy">{page.privacy.link}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience">
+    <div class="wrap">
+      <p class="kicker">{page.audience.kicker}</p>
+      <h2 class="display"><Lines text={page.audience.title} /></h2>
+      <p class="roles">{page.audience.roles.join(" · ")}</p>
+      <div class="audience-moments">
+        {page.audience.moments.map((moment, i) => (
+          <div class="audience-moment">
+            <Illustration variant={i as 0 | 1 | 2} />
+            <h3><Lines text={moment.title} /></h3>
+            <p>{moment.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="invitation band" id="join">
+    <div class="wrap two-columns">
+      <div class="stack">
+        <h2 class="display"><Lines text={page.invitation.title} /></h2>
+        <p class="lead">{page.invitation.body}</p>
+      </div>
+      <div class="invitation-card">
+        <WaitlistForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>{page.faq.title}</h2>
+      <div class="faq-items">
+        {page.faq.items.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
